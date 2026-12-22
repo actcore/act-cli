@@ -175,6 +175,30 @@ fn run_exchange(
     responses
 }
 
+/// Per-request `_meta` declaring protocol `2026-07-28` (SEP-2567).
+///
+/// In rmcp 3.17 that revision is stateless: `initialize` handshakes cap at
+/// `2025-11-25` (`LATEST_WITH_INITIALIZE`), and the legacy shaping strips
+/// the SEP-2549 cache hints the surface assertions rely on. A request that
+/// carries its protocol version in `_meta` — with the required
+/// `clientCapabilities` — is served at `2026-07-28` directly, cache hints
+/// and `resources/directory/read` included.
+fn draft_meta() -> serde_json::Value {
+    serde_json::json!({
+        "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {},
+        }
+    })
+}
+
+fn draft_params(uri: &str) -> serde_json::Value {
+    serde_json::json!({
+        "uri": uri,
+        "_meta": draft_meta()["_meta"],
+    })
+}
+
 fn id_response(responses: &[serde_json::Value], id: u64) -> serde_json::Value {
     responses
         .iter()
@@ -191,21 +215,23 @@ fn a_skill_bearing_component_serves_the_whole_skills_surface() {
         &[
             serde_json::json!({
                 "jsonrpc": "2.0", "id": 2, "method": "skills/list",
+                "params": draft_meta(),
             }),
             serde_json::json!({
                 "jsonrpc": "2.0", "id": 3, "method": "skills/get",
-                "params": { "uri": "skill://navigable/SKILL.md" },
+                "params": draft_params("skill://navigable/SKILL.md"),
             }),
             serde_json::json!({
                 "jsonrpc": "2.0", "id": 4, "method": "resources/list",
+                "params": draft_meta(),
             }),
             serde_json::json!({
                 "jsonrpc": "2.0", "id": 5, "method": "resources/read",
-                "params": { "uri": "skill://navigable/queries/basic.sql" },
+                "params": draft_params("skill://navigable/queries/basic.sql"),
             }),
             serde_json::json!({
                 "jsonrpc": "2.0", "id": 6, "method": "resources/directory/read",
-                "params": { "uri": "skill://navigable" },
+                "params": draft_params("skill://navigable"),
             }),
         ],
     );

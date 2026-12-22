@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-22
+
+### Added
+
+- **Coop-threaded guests** — the runtime enables cooperative thread
+  switching for `wasm32-wasip3` components and maps the component file
+  once for both `info` and compilation, so heavy components start faster.
+- **SEP-2640 Skills over MCP** — a component embedding an `act:skill`
+  package now serves `skills/list`, `skills/get`, `resources/read` and
+  `resources/directory/read` over stdio and Streamable HTTP, with
+  SEP-2549 cache hints on every list.
+
+### Changed
+
+- **wasmtime 50 → 52, stock again** — the temporary pin to a PR #15200
+  backport fork is gone: wasmtime 52 cures the concurrent-engine
+  scheduler bug that wedged coop-threaded guests, and a scrape smoke
+  (render of example.com) passes on the unpatched runtime.
+- **rmcp 3.10 → 3.17** — MCP clients on protocol revision 2026-07-28 are
+  served stateless (protocol version in per-request `_meta`, per
+  SEP-2567); peers on older revisions keep the `initialize` handshake.
+  wasmparser and toon-format bumped along.
+
 ## [0.14.6] - 2026-10-08
 
 ### Fixed

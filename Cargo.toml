@@ -3,7 +3,7 @@ members = ["act-cli", "act-build", "crates/act-credentials", "crates/act-store",
 resolver = "3"
 
 [workspace.package]
-version = "0.14.6"
+version = "0.15.0"
 edition = "2024"
 # The floor we support, not the toolchain we build with (`rust-toolchain.toml`
 # tracks stable). Raise it only when something we depend on forces it, and say
@@ -131,15 +131,7 @@ lto = "thin"
 # tag pins both the source and the lockfile.
 strip = "symbols"
 
-# TEMPORARY: wasmtime PR #15200 (bytecodealliance/wasmtime), backported to
-# 50.0.x on GamePad64/wasmtime (`fix/concurrent-defer-caller-completion-50.0.x`
-# = v50.0.1 + its two commits) — two concurrent-engine scheduler fixes without
-# which a coop-threaded guest (components/scrape) wedges the instance's
-# `do_not_enter` latch: completing the caller future while ack tasks are
-# still queued, and stale work items for an exited thread. The backport, not
-# the PR branch, because the PR is cut from main and its crate versions as
-# 52.0.0-dev, which cannot satisfy our wasmtime = "50.0.1" requirement.
-# Remove when the PR lands in a released wasmtime and we bump to it. Applies
-# only inside this workspace — consumers of act-runtime keep stock wasmtime.
-[patch.crates-io]
-wasmtime = { git = "https://github.com/GamePad64/wasmtime", branch = "fix/concurrent-defer-caller-completion-50.0.x" }
+# NOTE: wasmtime PR #15200 (concurrent-engine scheduler fixes for coop-threaded
+# guests, the `do_not_enter` wedge) was CLOSED unmerged (2026-11-20) — the BA
+# bot rejects first-touch PRs pending Zulip discussion. We ship stock wasmtime
+# 52. If the scrape wedge reappears on 52, re-open a Zulip discussion first.

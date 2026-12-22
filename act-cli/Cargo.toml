@@ -57,13 +57,13 @@ tar.workspace = true
 url.workspace = true
 wasmparser.workspace = true
 http.workspace = true
-rmcp = { version = "3.9", features = ["server", "transport-io", "transport-streamable-http-server", "elicitation", "schemars"] }
+rmcp = { version = "3.17", features = ["server", "transport-io", "transport-streamable-http-server", "elicitation", "schemars"] }
 owo-colors = { version = "4.3.0", features = ["supports-colors"] }
-act-store = { version = "0.14.4", path = "../crates/act-store" }
-act-mcp = { version = "0.14.4", path = "../crates/act-mcp" }
-act-policy = { version = "0.14.4", path = "../crates/act-policy" }
-act-runtime = { version = "0.14.4", path = "../crates/act-runtime" }
-act-credentials = { version = "0.14.4", path = "../crates/act-credentials" }
+act-store = { version = "0.15.0", path = "../crates/act-store" }
+act-mcp = { version = "0.15.0", path = "../crates/act-mcp" }
+act-policy = { version = "0.15.0", path = "../crates/act-policy" }
+act-runtime = { version = "0.15.0", path = "../crates/act-runtime" }
+act-credentials = { version = "0.15.0", path = "../crates/act-credentials" }
 async-trait = "0.1"
 bytesize = "2.3.1"
 # Read-only mapping of the component file: the `act:skill` tar is indexed
@@ -93,4 +93,4 @@ insta = "1.48"
 # `stdout(...)`/`stderr(...)` assertions take.
 assert_cmd = "2.2"
 predicates = "3.1"
-rmcp = { version = "3.9", features = ["client", "transport-child-process"] }
+rmcp = { version = "3.17", features = ["client", "transport-child-process"] }
