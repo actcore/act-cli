@@ -22,6 +22,11 @@ no-default-features = false
 feature-depth = 1
 
 [advisories]
+# Unmaintained advisories fail only for direct workspace dependencies; the
+# same advisory on a transitive crate (e.g. chrono via rmcp -> schemars) is
+# not something we can act on. Vulnerabilities and unsound advisories stay at
+# their defaults (workspace) and are NOT relaxed by this.
+unmaintained = "workspace"
 # No blanket ignores. An advisory we decide not to act on gets its own entry
 # here with the reason, so "we looked at it" and "we did not notice" stay
 # distinguishable.

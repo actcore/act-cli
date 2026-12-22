@@ -11,7 +11,7 @@ use crate::store::{Store, StoreError, Stored};
 
 /// RFC 3339 timestamp for "now".
 fn now_rfc3339() -> String {
-    chrono::Utc::now().to_rfc3339()
+    jiff::Timestamp::now().to_string()
 }
 
 /// Manifest annotation publishers use to state the artifact's real version,

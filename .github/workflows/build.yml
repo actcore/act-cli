@@ -102,8 +102,14 @@ jobs:
             target: x86_64-unknown-linux-musl
           - name: linux-aarch64-musl
             target: aarch64-unknown-linux-musl
-          - name: linux-riscv64-musl
-            target: riscv64gc-unknown-linux-musl
+          # riscv64-musl is suspended: wasmtime 52 reads libc::REG_PC/REG_S0/
+          # REG_SP/REG_A0 under `all(target_os = "linux", target_arch =
+          # "riscv64")`, but libc declares those constants only for the gnu
+          # environment (musl exposes raw `__gregs` without them), so the
+          # musl triple fails to compile. Upstream bug — libc main has no
+          # musl REG_* either (checked 2026-12-22). The npm riscv64 package
+          # ships the gnu binary until this is fixed; revisit when wasmtime
+          # or libc handles musl riscv64 signals.
     steps:
       - uses: actions/checkout@v7
       - uses: moonrepo/setup-rust@v1

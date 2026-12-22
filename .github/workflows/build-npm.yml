@@ -33,11 +33,16 @@ jobs:
       # installable on musl* and would skip these packages on Debian and
       # Ubuntu, where they work perfectly. The field would describe how the
       # binary was linked, while npm uses it to decide where it may run.
+      #
+      # riscv64 is the exception: it ships the gnu build, because the musl
+      # one is suspended — wasmtime 52 does not compile for
+      # riscv64gc-unknown-linux-musl (see build.yml). The glibc 2.34 floor
+      # applies there; mainstream riscv64 distros (Fedora, openSUSE) clear it.
       - name: Populate act-cli platform packages
         run: |
           cp artifacts/act-linux-x86_64-musl    npm/@actcore/act-cli-linux-x64/act
           cp artifacts/act-linux-aarch64-musl   npm/@actcore/act-cli-linux-arm64/act
-          cp artifacts/act-linux-riscv64-musl   npm/@actcore/act-cli-linux-riscv64/act
+          cp artifacts/act-linux-riscv64-gnu    npm/@actcore/act-cli-linux-riscv64/act
           cp artifacts/act-macos-x86_64        npm/@actcore/act-cli-darwin-x64/act
           cp artifacts/act-macos-aarch64       npm/@actcore/act-cli-darwin-arm64/act
           cp artifacts/act-windows-x86_64.exe  npm/@actcore/act-cli-win32-x64/act.exe
@@ -53,7 +58,7 @@ jobs:
         run: |
           cp artifacts/act-build-linux-x86_64-musl    npm/@actcore/act-build-linux-x64/act-build
           cp artifacts/act-build-linux-aarch64-musl   npm/@actcore/act-build-linux-arm64/act-build
-          cp artifacts/act-build-linux-riscv64-musl   npm/@actcore/act-build-linux-riscv64/act-build
+          cp artifacts/act-build-linux-riscv64-gnu   npm/@actcore/act-build-linux-riscv64/act-build
           cp artifacts/act-build-macos-x86_64        npm/@actcore/act-build-darwin-x64/act-build
           cp artifacts/act-build-macos-aarch64       npm/@actcore/act-build-darwin-arm64/act-build
           cp artifacts/act-build-windows-x86_64.exe  npm/@actcore/act-build-win32-x64/act-build.exe

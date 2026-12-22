@@ -29,7 +29,7 @@ hclient-tls-rustls.workspace = true
 hclient-dns-system.workspace = true
 # Named directly only to choose the process-level crypto provider — see
 # `fetch::install_crypto_provider`.
-chrono = { version = "0.4.44", default-features = false, features = ["clock"] }
+jiff = { version = "0.2", default-features = false, features = ["std"] }
 url.workspace = true
 regex.workspace = true
 tracing.workspace = true

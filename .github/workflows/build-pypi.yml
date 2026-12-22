@@ -37,7 +37,9 @@ jobs:
           - { name: manylinux-riscv64, os: ubuntu-latest, target: riscv64gc-unknown-linux-gnu, manylinux: "2_39", zig: true }
           - { name: musllinux-x86_64, os: ubuntu-latest, target: x86_64-unknown-linux-musl, manylinux: musllinux_1_2, zig: true }
           - { name: musllinux-aarch64, os: ubuntu-latest, target: aarch64-unknown-linux-musl, manylinux: musllinux_1_2, zig: true }
-          - { name: musllinux-riscv64, os: ubuntu-latest, target: riscv64gc-unknown-linux-musl, manylinux: musllinux_1_2, zig: true }
+          # musllinux-riscv64 suspended: wasmtime 52 does not compile for
+          # riscv64gc-unknown-linux-musl (libc REG_* are gnu-only; see
+          # build.yml). manylinux-riscv64 above stays.
           - { name: macos-x86_64, os: macos-latest, target: x86_64-apple-darwin, manylinux: "", zig: false }
           - { name: macos-aarch64, os: macos-latest, target: aarch64-apple-darwin, manylinux: "", zig: false }
           - { name: windows-x64, os: windows-latest, target: "", manylinux: "", zig: false }
